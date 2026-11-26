@@ -1,0 +1,743 @@
+/* The app is dark at all times; it does not follow the device's light/dark setting. */
+:root {
+  color-scheme: dark;
+
+  --bg: #09090b;
+  --surface: #131316;
+  --raised: #1d1d22;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f4f4f6;
+  --muted: #8f8f9a;
+  --placeholder: #6b6b76;
+  --accent: #c9f55b;
+  --accent-soft: rgba(201, 245, 91, 0.12);
+  --on-accent: #0b0d04;
+  --danger: #ff6b6b;
+  --danger-soft: rgba(255, 107, 107, 0.12);
+  --warn: #f5c451;
+
+  --radius: 1.125rem;
+  --pill: 999px;
+
+  font: 16px/1.45 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+/* A faint glow behind the top of the page. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: 22rem;
+  z-index: -1;
+  background: radial-gradient(60% 100% at 50% 0%, rgba(201, 245, 91, 0.09), transparent 70%);
+  pointer-events: none;
+}
+
+#root {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+}
+
+main {
+  padding: 0 1.125rem;
+}
+
+h1 {
+  margin: 1.25rem 0 1.25rem;
+  font-size: 2.25rem;
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: inherit;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+input,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Top bar */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.125rem;
+  padding-top: calc(0.75rem + env(safe-area-inset-top));
+  background: rgba(9, 9, 11, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.brand::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.topbar nav {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.topbar nav a {
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--pill);
+  background: var(--raised);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.topbar nav a[aria-current='page'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.sync {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.sync::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.sync.is-pending::before {
+  background: var(--warn);
+}
+
+/* Messages */
+
+.banner {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0.5rem 1.125rem 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.banner::before {
+  content: '';
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-top: 0.42rem;
+  border-radius: 50%;
+  background: var(--warn);
+}
+
+.banner-error {
+  background: var(--danger-soft);
+  color: var(--text);
+}
+
+.banner-error::before {
+  background: var(--danger);
+}
+
+.loading,
+.empty,
+.hint {
+  color: var(--muted);
+}
+
+.loading {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.empty {
+  margin: 0;
+  padding: 1rem;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 0.9rem;
+}
+
+.hint {
+  font-size: 0.9rem;
+}
+
+/* Buttons */
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: var(--pill);
+  background: var(--raised);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button-danger {
+  background: var(--danger);
+  color: #1a0505;
+}
+
+.button-danger-outline {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* All weeks */
+
+.weeks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+@media (min-width: 30rem) {
+  .weeks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.week-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.875rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.week-card:active {
+  background: var(--raised);
+}
+
+.week-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.week-number {
+  margin: 0.1rem 0 0.9rem;
+  font-size: 2.25rem;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.week-summary {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.week-bar {
+  display: block;
+  height: 0.2rem;
+  margin-top: 0.45rem;
+  border-radius: var(--pill);
+  background: var(--raised);
+  overflow: hidden;
+}
+
+.week-bar span {
+  display: block;
+  height: 100%;
+  border-radius: var(--pill);
+  background: var(--accent);
+}
+
+.week-card.is-empty .week-number {
+  color: var(--placeholder);
+}
+
+.week-card.is-complete {
+  background: var(--accent-soft);
+}
+
+.week-card.is-complete .week-number,
+.week-card.is-complete .week-summary {
+  color: var(--accent);
+}
+
+/* One week */
+
+.week-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-top: 0.5rem;
+}
+
+.back-nav {
+  padding-top: 0.5rem;
+}
+
+.week-nav a,
+.back-nav a {
+  display: inline-block;
+  padding: 0.4rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.week-nav > :last-child {
+  text-align: right;
+}
+
+.day {
+  margin-bottom: 2rem;
+}
+
+.day-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.day-head h2 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.day-title {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.exercises {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.exercise {
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.exercise-head {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  cursor: pointer;
+}
+
+/* The checkbox is a real input, restyled as a round tick. */
+.exercise-head input {
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  border: 2px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.exercise-head input::after {
+  content: '';
+  width: 0.4rem;
+  height: 0.75rem;
+  margin-top: -0.15rem;
+  border: solid var(--on-accent);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) scale(0);
+}
+
+.exercise-head input:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.exercise-head input:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.exercise-name {
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.exercise-body {
+  padding-left: 2.625rem;
+}
+
+.exercise-detail {
+  margin: 0.1rem 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.sets {
+  margin-top: 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.set {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.3rem 0;
+}
+
+.set + .set {
+  border-top: 1px solid var(--line);
+}
+
+.set-percent {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.set-weight {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.missing-max {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--pill);
+  background: var(--accent-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.note {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+
+.note::placeholder,
+.max-input input::placeholder {
+  color: var(--placeholder);
+}
+
+.note:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+/* A finished exercise steps back so what is left stands out. */
+.exercise.is-done {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.exercise.is-done .exercise-name {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--placeholder);
+}
+
+.exercise.is-done .exercise-detail,
+.exercise.is-done .sets {
+  opacity: 0.5;
+}
+
+/* Reset */
+
+.reset {
+  margin-top: 2rem;
+  padding: 1.125rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.reset p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.reset p strong {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.reset-actions {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.reset-actions .button {
+  flex: 1;
+}
+
+/* Maxes and settings */
+
+.panel {
+  margin-bottom: 2rem;
+}
+
+.maxes {
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.max-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 1rem;
+  padding: 0.5rem 1rem;
+}
+
+.max-row + .max-row {
+  border-top: 1px solid var(--line);
+}
+
+.max-row label {
+  font-weight: 600;
+}
+
+.max-input {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.max-input input {
+  width: 5.5rem;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--text);
+}
+
+.max-input input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.max-input input[aria-invalid='true'] {
+  border-bottom-color: var(--danger);
+  color: var(--danger);
+}
+
+.field-problem {
+  grid-column: 1 / -1;
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  color: var(--danger);
+}
+
+.rounding {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rounding legend {
+  padding: 0;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* The rounding choices are radio buttons drawn as one segmented switch. */
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 0.25rem;
+  border-radius: var(--pill);
+  background: var(--surface);
+}
+
+.segmented label {
+  position: relative;
+  cursor: pointer;
+}
+
+.segmented input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmented span {
+  display: block;
+  padding: 0.6rem 0;
+  border-radius: var(--pill);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.segmented input:checked + span {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.segmented input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.account p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* Sign in */
+
+.signin {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 28vh;
+}
+
+.signin h1 {
+  margin: 0 0 0.75rem;
+  font-size: 3rem;
+}
+
+.signin p {
+  max-width: 22rem;
+  margin-bottom: 1.75rem;
+  color: var(--muted);
+}
+
+.signin .banner {
+  margin: 1.25rem 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button,
+  .week-card,
+  .exercise,
+  .exercise-head input,
+  .exercise-head input::after,
+  .segmented span,
+  .note,
+  .max-input input {
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease,
+      box-shadow 0.15s ease,
+      transform 0.15s ease;
+  }
+}
